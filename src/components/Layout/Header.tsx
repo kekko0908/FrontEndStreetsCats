@@ -28,8 +28,15 @@ const Header: React.FC = () => {
           <nav className="hidden md:flex items-center space-x-8">
             <Link to="/" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">Home</Link>
             <Link to="/mappa" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">Mappa</Link>
-            {user && (
-              <Link to="/add-post" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">Aggiungi Post</Link>
+                 {user && (
+              <>
+                <Link to="/add-post" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  Aggiungi Post
+                </Link>
+                <Link to="/rimuovi-post" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  Rimuovi Post
+                </Link>
+              </>
             )}
           </nav>
 

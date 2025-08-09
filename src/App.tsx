@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import Mappa from './pages/Map';
 import PostDetailPage from './pages/PostDetailPage';
 import AddCatForm from './components/Forms/AddPostForm';
+import RemovePostsPage  from './pages/remove-post';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 
 const App: React.FC = () => {
@@ -22,6 +23,7 @@ const App: React.FC = () => {
               <Route path="/add-post" element={<AddCatForm />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
+             <Route path="/rimuovi-post" element={<RemovePostsPage />} />
             </Routes>
           </main>
         </div>

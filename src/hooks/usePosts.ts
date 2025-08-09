@@ -88,6 +88,25 @@ const addPost = async (postData: {
       return false;
     }
   };
+  const deletePost = async (postId: string): Promise<boolean> => {
+    try {
+      const res = await fetch(`http://localhost:3000/post/delete-post/${postId}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-  return { posts, loading, addPost };
+      if (!res.ok) throw new Error('Errore durante la rimozione del post');
+
+      // Aggiorno stato localmente (optimistic update)
+      setPosts((prev) => prev.filter((p) => p.id !== postId));
+      return true;
+    } catch (err) {
+      console.error('Errore deletePost:', err);
+      return false;
+    }
+  };
+
+  return { posts, loading, addPost , deletePost  };
 };

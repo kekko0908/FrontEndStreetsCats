@@ -60,56 +60,55 @@ return (
     </Link>
 
     {/* Card principale che contiene immagine + dettagli del post */}
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-      <div className="md:flex md:min-h-[400px]">
-        {/* Colonna immagine */}
-        <div className="md:w-1/2 h-[300px] md:h-auto">
-          <img
-            src={post.photoUrl}
-            alt={post.title}
-            className="w-full h-full object-cover"
-          />
+<div className="bg-white rounded-xl shadow-lg overflow-hidden">
+  <div className="md:flex md:max-h-[500px]">
+    
+    {/* Colonna immagine */}
+    <div className="md:w-1/2 h-[300px] md:h-auto max-h-[500px]">
+      <img
+        src={post.photoUrl}
+        alt={post.title}
+        className="w-full h-full object-cover"
+      />
+    </div>
+
+    {/* Colonna destra */}
+    <div className="md:w-1/2 p-8 flex flex-col justify-start space-y-6 overflow-y-auto max-h-[500px]">
+      <h1 className="text-3xl font-bold text-gray-900">{post.title}</h1>
+
+      <div className="space-y-3">
+        <div className="flex items-center text-gray-600">
+          <User className="h-5 w-5 mr-3" />
+          <span>Segnalato da <strong>{post.username}</strong></span>
         </div>
 
-        {/* Colonna destra: informazioni del post */}
-        <div className="md:w-1/2 p-8 flex flex-col justify-start space-y-6">
-          {/* Titolo del post */}
-          <h1 className="text-3xl font-bold text-gray-900">{post.title}</h1>
-
-          {/* Info autore, data, posizione */}
-          <div className="space-y-3">
-            <div className="flex items-center text-gray-600">
-              <User className="h-5 w-5 mr-3" />
-              <span>Segnalato da <strong>{post.username}</strong></span>
-            </div>
-
-            <div className="flex items-center text-gray-600">
-              <Calendar className="h-5 w-5 mr-3" />
-              <span>{format(new Date(post.createdAt), 'dd MMMM yyyy', { locale: it })}</span>
-            </div>
-
-            {post.location.address && (
-              <div className="flex items-center text-gray-600">
-                <MapPin className="h-5 w-5 mr-3" />
-                <span>{post.location.address}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Sezione descrizione del post */}
-          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
-            <div className="flex items-center space-x-2 text-orange-700 mb-2">
-              <Eye className="h-4 w-4" />
-              <span className="font-medium">Descrizione</span>
-            </div>
-            <div
-              className="prose prose-sm max-w-none text-gray-700"
-              dangerouslySetInnerHTML={{ __html: parsedDescription }}
-            />
-          </div>
+        <div className="flex items-center text-gray-600">
+          <Calendar className="h-5 w-5 mr-3" />
+          <span>{format(new Date(post.createdAt), 'dd MMMM yyyy', { locale: it })}</span>
         </div>
+
+        {post.location.address && (
+          <div className="flex items-center text-gray-600">
+            <MapPin className="h-5 w-5 mr-3" />
+            <span>{post.location.address}</span>
+          </div>
+        )}
+      </div>
+
+      <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+        <div className="flex items-center space-x-2 text-orange-700 mb-2">
+          <Eye className="h-4 w-4" />
+          <span className="font-medium">Descrizione</span>
+        </div>
+        <div
+          className="prose prose-sm max-w-none text-gray-700"
+          dangerouslySetInnerHTML={{ __html: parsedDescription }}
+        />
       </div>
     </div>
+  </div>
+</div>
+
 
     {/* Mappa con posizione del post */}
     <div className="bg-white rounded-xl shadow-lg p-6">

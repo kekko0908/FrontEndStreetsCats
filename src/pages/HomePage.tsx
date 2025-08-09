@@ -35,7 +35,7 @@ return (
           className="inline-flex items-center justify-center space-x-2 bg-white text-orange-600 font-semibold py-3 px-6 rounded-lg hover:bg-gray-100 transition-colors"
         >
           <Plus className="h-5 w-5" />
-          <span>Aggiungi Posto</span>
+          <span>Aggiungi Post</span>
         </Link>
       ) : (
         <Link
