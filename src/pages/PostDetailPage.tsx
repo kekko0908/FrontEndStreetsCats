@@ -10,6 +10,7 @@ import InteractiveMap from '../components/Map/InteractiveMap';
 import CommentSection from '../components/Comments/CommentSection';
 
 
+
 const PostDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { posts } = usePosts();
@@ -100,6 +101,7 @@ return (
           <Eye className="h-4 w-4" />
           <span className="font-medium">Descrizione</span>
         </div>
+        
         <div
           className="prose prose-sm max-w-none text-gray-700"
           dangerouslySetInnerHTML={{ __html: parsedDescription }}

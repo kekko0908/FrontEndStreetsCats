@@ -1,3 +1,4 @@
+// src/contexts/AuthContext.tsx
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
 import { User, AuthContextType } from '../types';
 import { sanitizeText } from '../utils/security';
@@ -34,7 +35,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (!res.ok) throw new Error('Login fallito');
 
-      const { user, accessToken } = await res.json(); // 👈 expects { user, accessToken }
+      const { user, accessToken } = await res.json(); // expects { user, accessToken }
 
       setUser(user);
       localStorage.setItem('streetcats_user', JSON.stringify(user));
@@ -64,7 +65,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (!res.ok) throw new Error('Registrazione fallita');
 
-      const { user, accessToken } = await res.json(); // 👈 expects { user, accessToken }
+      const { user, accessToken } = await res.json(); // expects { user, accessToken }
 
       setUser(user);
       localStorage.setItem('streetcats_user', JSON.stringify(user));
@@ -83,6 +84,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setUser(null);
     localStorage.removeItem('streetcats_user');
     localStorage.removeItem('streetcats_token');
+    sessionStorage.clear();
   };
 
   return (
